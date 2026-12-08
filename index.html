@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>中国国家重点保护野生鸟类颜色发现</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="ui/specimen.css">
+  <link rel="stylesheet" href="ui/atlas.css">
+  <link rel="stylesheet" href="ui/atlas-theme.css">
+  <link rel="stylesheet" href="ui/atlas-ecology.css">
+  <link rel="stylesheet" href="ui/atlas-pie.css">
+  <link rel="stylesheet" href="ui/detail-trim.css">
+  <link rel="stylesheet" href="catalog.css">
+</head>
+<body>
+  <a class="skip" href="#resultRegion">跳至物种目录</a>
+  <main>
+    <header class="masthead">
+      <div class="mastheadTitle">
+        <h1><button id="homeTitle" type="button" aria-label="重置图鉴">Discovering the Colours of China’s Nationally Protected Wild Birds</button></h1>
+        <p>中国国家重点保护野生鸟类颜色发现</p>
+      </div>
+      <div class="mastheadAside"><span id="atlasStats"></span></div>
+    </header>
+    <section class="lookup" aria-label="鸟类检索">
+      <div class="query-row">
+        <form id="searchForm" role="search">
+          <label class="search">
+            <svg aria-hidden="true" viewBox="0 0 20 20"><circle cx="8" cy="8" r="5.5"/><path d="m12.5 12.5 4.5 4.5"/></svg>
+            <span class="srOnly">鸟类中文名或学名</span>
+            <input id="query" type="search" placeholder="输入鸟类中文名或学名" autocomplete="off">
+          </label>
+          <button class="form-button" type="submit">搜索</button>
+        </form>
+        <button id="advancedToggle" class="form-button" type="button" aria-controls="advancedPanel" aria-expanded="false">高级检索<span class="chevron" aria-hidden="true"></span></button>
+      </div>
+      <section id="advancedPanel" aria-label="高级检索条件" hidden>
+        <form id="advancedForm">
+          <label>目<select id="orderFilter"><option value="">全部目</option></select></label>
+          <label>科<select id="familyFilter"><option value="">全部科</option></select></label>
+          <label>保护等级<select id="levelFilter"><option value="">全部等级</option></select></label>
+          <label>参考照片色系<select id="colorFilter" aria-describedby="colorHint"><option value="">全部色系</option></select></label>
+          <div class="field-actions"><button class="form-button" type="submit">应用条件</button><button id="clearFilters" class="text-action" type="button">清空检索</button></div>
+        </form>
+        <p id="colorHint">按参考照片中鸟体的五种代表色匹配。同一种鸟可归入多个色系。</p>
+      </section>
+    </section>
+    <section id="resultRegion" tabindex="-1" aria-labelledby="catalogHeading">
+      <div class="results-bar">
+        <div class="results-title"><h2 id="catalogHeading">物种目录</h2><p id="resultsSummary" aria-live="polite"></p></div>
+        <span class="order-note">按分类顺序</span>
+      </div>
+      <div id="activeFilters" aria-label="已应用的检索条件" hidden></div>
+      <div id="resultsGrid"></div>
+      <div id="emptyState" hidden><h3>没有找到匹配的鸟种</h3><p>可缩短名称，或清空当前检索条件。</p><button class="form-button" type="button" data-clear-filters>清空检索</button></div>
+      <nav id="pagination" aria-label="结果分页"></nav>
+    </section>
+  </main>
+  <dialog id="detailDialog" aria-label="物种详情">
+    <div class="detailFrame"><div class="detailNav"><button id="closeDetail" type="button" autofocus>← 返回检索结果</button></div><section id="specimen"></section></div>
+  </dialog>
+  <script src="ui/atlas-i18n.js"></script>
+  <script src="ui/atlas-data.js"></script>
+  <script src="ui/atlas-sort.js"></script>
+  <script src="ui/bird-intros.js"></script>
+  <script src="ui/atlas-ecology-data.js"></script>
+  <script src="ui/atlas-analysis.js"></script>
+  <script src="ui/atlas-pie.js"></script>
+  <script src="ui/atlas-ecology.js"></script>
+  <script src="ui/atlas-population-data.js"></script>
+  <script src="ui/atlas-visuals.js"></script>
+  <script src="ui/specimen.js"></script>
+  <script src="catalog.js"></script>
+</body>
+</html>
