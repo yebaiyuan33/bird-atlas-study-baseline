@@ -208,8 +208,6 @@
   }
 
 
-  // Use the same light-to-dark palette as the photo condition's initial setting.
-  window.AtlasView = {palette: bird => window.AtlasSort.palette(bird, "light")};
   window.Specimen.mount(byId("specimen"), null);
   function openDetail(bird, card) {
     openingCard = card;
